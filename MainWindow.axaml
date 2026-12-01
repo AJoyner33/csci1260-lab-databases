@@ -9,5 +9,18 @@
         <!-- TODO Part C (demo): the boxes, the Add button, the list, the Claim button, and the two TextBlocks -->
 
         <!-- TODO Exercise 3: the search box -->
+		<StackPanel Orientation="Horizontal" Spacing="8">
+			<TextBox x:Name="DescriptionBox" PlaceholderText="What was found" Width="180" />
+			<TextBox x:Name="LocationBox" PlaceholderText="Where" Width="140" />
+			<Button x:Name="AddButton" Content="Add item" Click="AddButton_Click" />
+		</StackPanel>
+		<ListBox x:Name="ItemsList" Height="200" />
+		<StackPanel Orientation="Horizontal" Spacing="12">
+			<Button x:Name="ClaimButton" Content="Claim selected" Click="ClaimButton_Click" />
+			<TextBlock x:Name="CountText" VerticalAlignment="Center" />
+		</StackPanel>
+		<TextBlock x:Name="StatusText" />
+		<TextBox x:Name="SearchBox" PlaceholderText="Search" Width="200"
+				HorizontalAlignment="Left" TextChanged="SearchBox_TextChanged" />
     </StackPanel>
 </Window>

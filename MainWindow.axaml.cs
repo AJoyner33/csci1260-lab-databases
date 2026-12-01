@@ -22,34 +22,64 @@ public partial class MainWindow : Window
         InitializeComponent();
         db = new LostAndFoundDb(databasePath);
 
-        // TODO Part C (demo): create the table, then show the items.
+
+        db.CreateTable();
+        ShowItems();
     }
 
-    // ---------------------------------------------------------------
-    // Part C: show it
-    // ---------------------------------------------------------------
-
-    // TODO Part C (demo): refill ItemsList and CountText from the database.
+    // Refills the list with items from the database and updates the count text.
     private void ShowItems()
     {
-        throw new NotImplementedException("TODO Part C: ShowItems");
+        ItemsList.Items.Clear();
+        foreach (FoundItem item in db.Search(SearchBox.Text ?? ""))
+        {
+        ItemsList.Items.Add(item);
+        }
+        CountText.Text = "Waiting to be claimed: " + db.Count();
     }
 
-    // TODO Part C (demo): save what was typed, then clear the boxes and refresh the list.
+    // Saves a new item from the two boxes and shows the result or the error.
     private void AddButton_Click(object? sender, RoutedEventArgs e)
     {
-        throw new NotImplementedException("TODO Part C: AddButton_Click");
+        try
+        {
+            FoundItem item = db.Add(DescriptionBox.Text ?? "",
+                                    LocationBox.Text ?? "");
+            DescriptionBox.Text = "";
+            LocationBox.Text = "";
+            StatusText.Text = "Added: " + item;
+            ShowItems();
+        }
+        catch (ArgumentException ex)
+        {
+            StatusText.Text = ex.Message;
+        }
     }
 
-    // TODO Part C (demo): claim the selected item, or explain why it cannot.
+    // Claims the selected item and reports whether it worked.
     private void ClaimButton_Click(object? sender, RoutedEventArgs e)
     {
-        throw new NotImplementedException("TODO Part C: ClaimButton_Click");
+        FoundItem? item = ItemsList.SelectedItem as FoundItem;
+
+        if (item == null)
+        {
+            StatusText.Text = "Select an item to claim.";
+        }
+        else if (db.Claim(item.Id))
+        {
+            StatusText.Text = "Claimed: " + item;
+            ShowItems();
+        }
+        else
+        {
+            StatusText.Text = "That item was already claimed.";
+            ShowItems();
+        }
     }
 
-    // TODO Exercise 3: show only the items that match the search box.
+    // Refreshes the list whenever the search text changes.
     private void SearchBox_TextChanged(object? sender, TextChangedEventArgs e)
     {
-        throw new NotImplementedException("TODO Exercise 3: SearchBox_TextChanged");
+        ShowItems();
     }
 }
