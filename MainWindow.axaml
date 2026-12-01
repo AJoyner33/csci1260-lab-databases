@@ -5,10 +5,6 @@
 
     <StackPanel Margin="16" Spacing="10">
         <TextBlock Text="Lost and Found" FontSize="24" FontWeight="Bold" />
-
-        <!-- TODO Part C (demo): the boxes, the Add button, the list, the Claim button, and the two TextBlocks -->
-
-        <!-- TODO Exercise 3: the search box -->
 		<StackPanel Orientation="Horizontal" Spacing="8">
 			<TextBox x:Name="DescriptionBox" PlaceholderText="What was found" Width="180" />
 			<TextBox x:Name="LocationBox" PlaceholderText="Where" Width="140" />
